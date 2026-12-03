@@ -11,22 +11,22 @@
 <meta content="
        The HTTP Idempotency-Key request header field can be used to make non-idempotent HTTP methods such as  POST  or  PATCH  fault-tolerant. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="draft-ietf-httpapi-idempotency-key-header-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.9.2
+    wcwidth 0.9.4
 -->
 <link href="draft-ietf-httpapi-idempotency-key-header.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1027,7 +1027,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1042,11 +1042,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">The Idempotency-Key HTTP Header Field</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Jena, et al.</td>
-<td class="center">Expires 25 April 2027</td>
+<td class="center">Expires 6 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1059,12 +1059,12 @@ svg {
 <dd class="internet-draft">draft-ietf-httpapi-idempotency-key-header-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-22" class="published">22 October 2026</time>
+<time datetime="2026-12-03" class="published">3 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-04-25">25 April 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1119,7 +1119,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 25 April 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1187,6 +1187,17 @@ svg {
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.7">
                 <p id="section-toc.1-1.2.2.7.1"><a href="#section-2.7" class="auto internal xref">2.7</a>.  <a href="#name-error-handling" class="internal xref">Error Handling</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.7.2.1">
+                    <p id="section-toc.1-1.2.2.7.2.1.1"><a href="#section-2.7.1" class="auto internal xref">2.7.1</a>.  <a href="#name-missing-idempotency-key" class="internal xref">Missing Idempotency Key</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.7.2.2">
+                    <p id="section-toc.1-1.2.2.7.2.2.1"><a href="#section-2.7.2" class="auto internal xref">2.7.2</a>.  <a href="#name-reused-idempotency-key" class="internal xref">Reused Idempotency Key</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.7.2.3">
+                    <p id="section-toc.1-1.2.2.7.2.3.1"><a href="#section-2.7.3" class="auto internal xref">2.7.3</a>.  <a href="#name-request-in-progress" class="internal xref">Request in Progress</a></p>
+</li>
+                </ul>
 </li>
             </ul>
 </li>
@@ -1195,6 +1206,20 @@ svg {
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
                 <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-the-idempotency-key-http-req" class="internal xref">The Idempotency-Key HTTP Request Header Field</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-http-problem-types" class="internal xref">HTTP Problem Types</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.1">
+                    <p id="section-toc.1-1.3.2.2.2.1.1"><a href="#section-3.2.1" class="auto internal xref">3.2.1</a>.  <a href="#name-missing-idempotency-key-2" class="internal xref">Missing Idempotency Key</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.2">
+                    <p id="section-toc.1-1.3.2.2.2.2.1"><a href="#section-3.2.2" class="auto internal xref">3.2.2</a>.  <a href="#name-reused-idempotency-key-2" class="internal xref">Reused Idempotency Key</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2.2.3">
+                    <p id="section-toc.1-1.3.2.2.2.3.1"><a href="#section-3.2.3" class="auto internal xref">3.2.3</a>.  <a href="#name-request-in-progress-2" class="internal xref">Request in Progress</a></p>
+</li>
+                </ul>
 </li>
             </ul>
 </li>
@@ -1224,7 +1249,7 @@ svg {
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-changes-from-draft-07" class="internal xref">Changes from Draft-07</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-changes-from-draft-08" class="internal xref">Changes from Draft-08</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
             <p id="section-toc.1-1.9.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
@@ -1278,12 +1303,20 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
 <a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-uniqueness-of-idempotency-k" class="section-name selfRef">Uniqueness of Idempotency Key</a>
         </h3>
 <p id="section-2.2-1">The idempotency key <span class="bcp14">MUST</span> be unique and <span class="bcp14">MUST NOT</span> be reused with another request with a different request payload.<a href="#section-2.2-1" class="pilcrow">¶</a></p>
-<p id="section-2.2-2">Uniqueness of the key <span class="bcp14">MUST</span> be defined by the resource owner and <span class="bcp14">MUST</span> be implemented by the clients of the resource. It is <span class="bcp14">RECOMMENDED</span> that a UUID <span>[<a href="#RFC9562" class="cite xref">RFC9562</a>]</span> or a similar random identifier be used as an idempotency key.<a href="#section-2.2-2" class="pilcrow">¶</a></p>
-<p id="section-2.2-3">The following example shows an idempotency key whose value is a UUID <span>[<a href="#RFC9562" class="cite xref">RFC9562</a>]</span>:<a href="#section-2.2-3" class="pilcrow">¶</a></p>
+<p id="section-2.2-2">An idempotency key is an opaque value. A resource <span class="bcp14">MAY</span> define what makes a key unique, and clients sending requests to that resource need to generate keys accordingly. Unless the resource defines otherwise, two keys are considered the same only if their values match exactly.<a href="#section-2.2-2" class="pilcrow">¶</a></p>
+<p id="section-2.2-3">For example, a resource could require keys that combine a tenant identifier with a request number that is unique within that tenant:<a href="#section-2.2-3" class="pilcrow">¶</a></p>
 <div class="alignLeft art-text artwork" id="section-2.2-4">
 <pre>
-Idempotency-Key: "8e03978e-40d5-43e8-bc93-6894a57f9324"
+Idempotency-Key: "tenant-4821:1007"
 </pre><a href="#section-2.2-4" class="pilcrow">¶</a>
+</div>
+<p id="section-2.2-5">Such keys are predictable; see <a href="#security-considerations" class="auto internal xref">Section 5</a> for how a resource can prevent keys from being guessed.<a href="#section-2.2-5" class="pilcrow">¶</a></p>
+<p id="section-2.2-6">It is <span class="bcp14">RECOMMENDED</span> that a UUID <span>[<a href="#RFC9562" class="cite xref">RFC9562</a>]</span> or a similar random identifier be used as an idempotency key.<a href="#section-2.2-6" class="pilcrow">¶</a></p>
+<p id="section-2.2-7">The following example shows an idempotency key whose value is a UUID <span>[<a href="#RFC9562" class="cite xref">RFC9562</a>]</span>:<a href="#section-2.2-7" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-2.2-8">
+<pre>
+Idempotency-Key: "8e03978e-40d5-43e8-bc93-6894a57f9324"
+</pre><a href="#section-2.2-8" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -1300,24 +1333,37 @@ Idempotency-Key: "8e03978e-40d5-43e8-bc93-6894a57f9324"
         <h3 id="name-idempotency-fingerprint">
 <a href="#section-2.4" class="section-number selfRef">2.4. </a><a href="#name-idempotency-fingerprint" class="section-name selfRef">Idempotency Fingerprint</a>
         </h3>
-<p id="section-2.4-1">An idempotency fingerprint <span class="bcp14">MAY</span> be used in conjunction with an idempotency key to determine the uniqueness of a request. Such a fingerprint is generated from request payload data by the resource. An idempotency fingerprint generation algorithm <span class="bcp14">MAY</span> use one of the following or similar approaches to create a fingerprint.<a href="#section-2.4-1" class="pilcrow">¶</a></p>
+<p id="section-2.4-1">A resource <span class="bcp14">MAY</span> compute a fingerprint of the request payload and store it together with the idempotency key, in order to detect a key being reused with a different request. A resource that does so <span class="bcp14">SHOULD</span> document it.<a href="#section-2.4-1" class="pilcrow">¶</a></p>
+<p id="section-2.4-2">When a request arrives with an idempotency key that has been seen before, a resource that uses fingerprints handles it as follows:<a href="#section-2.4-2" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-2.4-2.1">
-            <p id="section-2.4-2.1.1">Checksum of the entire request payload.<a href="#section-2.4-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-2.4-3.1">
+            <p id="section-2.4-3.1.1">If the fingerprint matches, the request is a duplicate and is handled as described in <a href="#idempotency-enforcement" class="auto internal xref">Section 2.6</a>.<a href="#section-2.4-3.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-2.4-2.2">
-            <p id="section-2.4-2.2.1">Checksum of selected element(s) in the request payload.<a href="#section-2.4-2.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-2.4-2.3">
-            <p id="section-2.4-2.3.1">Field value match for each field in the request payload.<a href="#section-2.4-2.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-2.4-2.4">
-            <p id="section-2.4-2.4.1">Field value match for selected element(s) in the request payload.<a href="#section-2.4-2.4.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="section-2.4-2.5">
-            <p id="section-2.4-2.5.1">Request digest/signature.<a href="#section-2.4-2.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-2.4-3.2">
+            <p id="section-2.4-3.2.1">If the fingerprint does not match, the resource fails the request as described in <a href="#idempotency-key-reused" class="auto internal xref">Section 2.7.2</a> and does not return the result of the original request.<a href="#section-2.4-3.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
+<p id="section-2.4-4">A resource that does not use fingerprints cannot detect a key reused with a different payload, and handles such a request as a duplicate.<a href="#section-2.4-4" class="pilcrow">¶</a></p>
+<p id="section-2.4-5">Requests that carry different idempotency keys are distinct requests and are each processed, even if their fingerprints match.<a href="#section-2.4-5" class="pilcrow">¶</a></p>
+<p id="section-2.4-6">How the fingerprint is computed is up to the resource; for example:<a href="#section-2.4-6" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-2.4-7.1">
+            <p id="section-2.4-7.1.1">Checksum of the entire request payload.<a href="#section-2.4-7.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-2.4-7.2">
+            <p id="section-2.4-7.2.1">Checksum of selected element(s) in the request payload.<a href="#section-2.4-7.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-2.4-7.3">
+            <p id="section-2.4-7.3.1">Field value match for each field in the request payload.<a href="#section-2.4-7.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-2.4-7.4">
+            <p id="section-2.4-7.4.1">Field value match for selected element(s) in the request payload.<a href="#section-2.4-7.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-2.4-7.5">
+            <p id="section-2.4-7.5.1">Request digest/signature.<a href="#section-2.4-7.5.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-2.4-8">If the fingerprint covers only part of the payload, requests that differ only outside that part are treated as the same request.<a href="#section-2.4-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="responsibilities">
@@ -1345,7 +1391,7 @@ Idempotency-Key: "8e03978e-40d5-43e8-bc93-6894a57f9324"
           <h4 id="name-resource">
 <a href="#section-2.5.2" class="section-number selfRef">2.5.2. </a><a href="#name-resource" class="section-name selfRef">Resource</a>
           </h4>
-<p id="section-2.5.2-1">Resources <span class="bcp14">MUST</span> publish an idempotency-related specification. This specification <span class="bcp14">MUST</span> include expiration related policy if applicable. A resource is responsible for managing the lifecycle of the idempotency key.<a href="#section-2.5.2-1" class="pilcrow">¶</a></p>
+<p id="section-2.5.2-1">Resources <span class="bcp14">SHOULD</span> document their idempotency-related behavior, including any expiration policy. A resource is responsible for managing the lifecycle of the idempotency key.<a href="#section-2.5.2-1" class="pilcrow">¶</a></p>
 <p id="section-2.5.2-2">For each request, a server <span class="bcp14">SHOULD</span>:<a href="#section-2.5.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-2.5.2-3.1">
@@ -1382,7 +1428,7 @@ The request was retried after the original request completed. The resource <span
 <p id="section-2.6-1.2.4">
 Concurrent Request<a href="#section-2.6-1.2.4" class="pilcrow">¶</a></p>
 <p id="section-2.6-1.2.5">
-The request was retried before the original request completed. The resource <span class="bcp14">SHOULD</span> respond with a resource conflict error. See Error Scenarios for details.<a href="#section-2.6-1.2.5" class="pilcrow">¶</a></p>
+The request was retried before the original request completed. The resource <span class="bcp14">SHOULD</span> respond with a resource conflict error. See <a href="#idempotency-request-in-progress" class="auto internal xref">Section 2.7.3</a> for details.<a href="#section-2.6-1.2.5" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -1392,75 +1438,85 @@ The request was retried before the original request completed. The resource <spa
         <h3 id="name-error-handling">
 <a href="#section-2.7" class="section-number selfRef">2.7. </a><a href="#name-error-handling" class="section-name selfRef">Error Handling</a>
         </h3>
-<p id="section-2.7-1">If the <code>Idempotency-Key</code> request header is missing for a documented idempotent operation requiring this header, the resource <span class="bcp14">SHOULD</span> reply with an HTTP <code>400</code> status code with body containing a link pointing to relevant documentation. The following example shows an error response describing the problem using <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>.<a href="#section-2.7-1" class="pilcrow">¶</a></p>
-<div class="lang-http-message sourcecode" id="section-2.7-2">
+<p id="section-2.7-1">This section defines three problem types in accordance with <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span> to distinguish idempotency-related errors from other errors using the same HTTP status codes.<a href="#section-2.7-1" class="pilcrow">¶</a></p>
+<p id="section-2.7-2">The resource <span class="bcp14">MAY</span> provide a link to relevant documentation using the <code>Link</code> header field <span>[<a href="#RFC8288" class="cite xref">RFC8288</a>]</span> with the <code>describedby</code> link relation as shown below.<a href="#section-2.7-2" class="pilcrow">¶</a></p>
+<div class="lang-http-message sourcecode" id="section-2.7-3">
+<pre>
+    Link: &lt;https://developer.example.com/idempotency&gt;; rel="describedby"; type="text/html"
+</pre><a href="#section-2.7-3" class="pilcrow">¶</a>
+</div>
+<p id="section-2.7-4">The <code>type</code> member of the problem details object <span class="bcp14">MUST</span> contain the corresponding problem type URI defined below. The <code>title</code> and <code>detail</code> members are defined in <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>.<a href="#section-2.7-4" class="pilcrow">¶</a></p>
+<p id="section-2.7-5">Upon receiving an HTTP <code>400</code>, <code>422</code>, or <code>409</code> status code, the client <span class="bcp14">SHOULD</span> examine the <code>type</code> member of the problem details object, if present, to determine whether the error is related to idempotency.<a href="#section-2.7-5" class="pilcrow">¶</a></p>
+<p id="section-2.7-6">For other errors, the client <span class="bcp14">SHOULD</span> follow the resource's documentation.<a href="#section-2.7-6" class="pilcrow">¶</a></p>
+<div id="idempotency-key-missing">
+<section id="section-2.7.1">
+          <h4 id="name-missing-idempotency-key">
+<a href="#section-2.7.1" class="section-number selfRef">2.7.1. </a><a href="#name-missing-idempotency-key" class="section-name selfRef">Missing Idempotency Key</a>
+          </h4>
+<p id="section-2.7.1-1">If the <code>Idempotency-Key</code> request header field is missing for an operation requiring this header field, the resource <span class="bcp14">SHOULD</span> respond with an HTTP <code>400</code> (Bad Request) status code and a problem details object of type <code>https://iana.org/assignments/http-problem-types#idempotency-key-missing</code>.<a href="#section-2.7.1-1" class="pilcrow">¶</a></p>
+<div class="lang-http-message sourcecode" id="section-2.7.1-2">
 <pre>
     HTTP/1.1 400 Bad Request
     Content-Type: application/problem+json
     Content-Language: en
+    Link: &lt;https://developer.example.com/idempotency&gt;; rel="describedby"; type="text/html"
+
     {
-      "type": "https://developer.example.com/idempotency",
+      "type": "https://iana.org/assignments/http-problem-types#idempotency-key-missing",
       "title": "Idempotency-Key is missing",
-      "detail": "This operation is idempotent and it requires correct
-       usage of Idempotency Key."
+      "detail": "This operation requires an Idempotency-Key request header field."
     }
-</pre><a href="#section-2.7-2" class="pilcrow">¶</a>
+</pre><a href="#section-2.7.1-2" class="pilcrow">¶</a>
 </div>
-<p id="section-2.7-3">Alternately, using the HTTP header <code>Link</code>, the client can be informed about the error as shown below.<a href="#section-2.7-3" class="pilcrow">¶</a></p>
-<div class="lang-http-message sourcecode" id="section-2.7-4">
-<pre>
-    HTTP/1.1 400 Bad Request
-    Link: &lt;https://developer.example.com/idempotency&gt;;
-      rel="describedby"; type="text/html"
-</pre><a href="#section-2.7-4" class="pilcrow">¶</a>
+<p id="section-2.7.1-3">The client <span class="bcp14">MUST</span> include an <code>Idempotency-Key</code> request header field before retrying the request.<a href="#section-2.7.1-3" class="pilcrow">¶</a></p>
+</section>
 </div>
-<p id="section-2.7-5">If there is an attempt to reuse an idempotency key with a different request payload, the resource <span class="bcp14">SHOULD</span> reply with an HTTP <code>422</code> status code with body containing a link pointing to relevant documentation. The status code <code>422</code> is defined in Section 15.5.21 of <span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>.<a href="#section-2.7-5" class="pilcrow">¶</a></p>
-<div class="lang-http-message sourcecode" id="section-2.7-6">
+<div id="idempotency-key-reused">
+<section id="section-2.7.2">
+          <h4 id="name-reused-idempotency-key">
+<a href="#section-2.7.2" class="section-number selfRef">2.7.2. </a><a href="#name-reused-idempotency-key" class="section-name selfRef">Reused Idempotency Key</a>
+          </h4>
+<p id="section-2.7.2-1">If there is an attempt to reuse an idempotency key with a different request payload, the resource <span class="bcp14">SHOULD</span> respond with an HTTP <code>422</code> (Unprocessable Content) status code and a problem details object of type <code>https://iana.org/assignments/http-problem-types#idempotency-key-reused</code>.<a href="#section-2.7.2-1" class="pilcrow">¶</a></p>
+<div class="lang-http-message sourcecode" id="section-2.7.2-2">
 <pre>
     HTTP/1.1 422 Unprocessable Content
     Content-Type: application/problem+json
     Content-Language: en
+    Link: &lt;https://developer.example.com/idempotency&gt;; rel="describedby"; type="text/html"
+
     {
-      "type": "https://developer.example.com/idempotency",
+      "type": "https://iana.org/assignments/http-problem-types#idempotency-key-reused",
       "title": "Idempotency-Key is already used",
-      "detail": "This operation is idempotent and it requires
-      correct usage of Idempotency Key. Idempotency Key must not be
-      reused across different payloads of this operation."
+      "detail": "An idempotency key must not be reused with a different request payload."
     }
-</pre><a href="#section-2.7-6" class="pilcrow">¶</a>
+</pre><a href="#section-2.7.2-2" class="pilcrow">¶</a>
 </div>
-<p id="section-2.7-7">The server can also inform the client by using the HTTP header <code>Link</code> as shown below.<a href="#section-2.7-7" class="pilcrow">¶</a></p>
-<div class="lang-http-message sourcecode" id="section-2.7-8">
-<pre>
-    HTTP/1.1 422 Unprocessable Content
-    Link: &lt;https://developer.example.com/idempotency&gt;;
-    rel="describedby"; type="text/html"
-</pre><a href="#section-2.7-8" class="pilcrow">¶</a>
+<p id="section-2.7.2-3">The client <span class="bcp14">MUST</span> correct the request before retrying it.<a href="#section-2.7.2-3" class="pilcrow">¶</a></p>
+</section>
 </div>
-<p id="section-2.7-9">If the request is retried, while the original request is still being processed, the resource <span class="bcp14">SHOULD</span> reply with an HTTP <code>409</code> status code with body containing problem description.<a href="#section-2.7-9" class="pilcrow">¶</a></p>
-<div class="lang-http-message sourcecode" id="section-2.7-10">
+<div id="idempotency-request-in-progress">
+<section id="section-2.7.3">
+          <h4 id="name-request-in-progress">
+<a href="#section-2.7.3" class="section-number selfRef">2.7.3. </a><a href="#name-request-in-progress" class="section-name selfRef">Request in Progress</a>
+          </h4>
+<p id="section-2.7.3-1">If a request is retried while the original request is still being processed, the resource <span class="bcp14">SHOULD</span> respond with an HTTP <code>409</code> (Conflict) status code and a problem details object of type <code>https://iana.org/assignments/http-problem-types#idempotency-request-in-progress</code>.<a href="#section-2.7.3-1" class="pilcrow">¶</a></p>
+<div class="lang-http-message sourcecode" id="section-2.7.3-2">
 <pre>
     HTTP/1.1 409 Conflict
     Content-Type: application/problem+json
     Content-Language: en
+    Link: &lt;https://developer.example.com/idempotency&gt;; rel="describedby"; type="text/html"
+
     {
-      "type": "https://developer.example.com/idempotency",
+      "type": "https://iana.org/assignments/http-problem-types#idempotency-request-in-progress",
       "title": "A request is outstanding for this Idempotency-Key",
-      "detail": "A request with the same Idempotency-Key for the
-      same operation is being processed or is outstanding."
+      "detail": "A request with the same Idempotency-Key for the same operation is still being processed."
     }
-</pre><a href="#section-2.7-10" class="pilcrow">¶</a>
+</pre><a href="#section-2.7.3-2" class="pilcrow">¶</a>
 </div>
-<p id="section-2.7-11">Or, alternately using the HTTP header <code>Link</code> pointing to the relevant documentation<a href="#section-2.7-11" class="pilcrow">¶</a></p>
-<div class="lang-http-message sourcecode" id="section-2.7-12">
-<pre>
-    HTTP/1.1 409 Conflict
-    Link: &lt;https://developer.example.com/idempotency&gt;;
-    rel="describedby"; type="text/html"
-</pre><a href="#section-2.7-12" class="pilcrow">¶</a>
+<p id="section-2.7.3-3">The client <span class="bcp14">MAY</span> retry the request later without modification using the same idempotency key.<a href="#section-2.7.3-3" class="pilcrow">¶</a></p>
+</section>
 </div>
-<p id="section-2.7-13">Error scenarios above describe the status of failed idempotent requests after the resource processes them. Clients <span class="bcp14">MUST</span> correct the requests (with the exception of 409 where no correction is required) before performing a retry operation, or the resource <span class="bcp14">MUST</span> fail the request and return one of the above errors.<a href="#section-2.7-13" class="pilcrow">¶</a></p>
-<p id="section-2.7-14">For other 4xx/5xx errors, such as 401, 403, 500, 502, 503, 504, 429, or any other HTTP error code that is not listed here, the client <span class="bcp14">SHOULD</span> act appropriately by following the resource's documentation.<a href="#section-2.7-14" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1493,6 +1549,101 @@ The request was retried before the original request completed. The resource <spa
 </dd>
         <dd class="break"></dd>
 </dl>
+</section>
+</div>
+<div id="http-problem-types">
+<section id="section-3.2">
+        <h3 id="name-http-problem-types">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-http-problem-types" class="section-name selfRef">HTTP Problem Types</a>
+        </h3>
+<p id="section-3.2-1">IANA is requested to register the following three problem types in the "HTTP Problem Types" registry established by <span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<div id="missing-idempotency-key">
+<section id="section-3.2.1">
+          <h4 id="name-missing-idempotency-key-2">
+<a href="#section-3.2.1" class="section-number selfRef">3.2.1. </a><a href="#name-missing-idempotency-key-2" class="section-name selfRef">Missing Idempotency Key</a>
+          </h4>
+<span class="break"></span><dl class="dlParallel" id="section-3.2.1-1">
+            <dt id="section-3.2.1-1.1">Type URI:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.1-1.2">
+              <p id="section-3.2.1-1.2.1">https://iana.org/assignments/http-problem-types#idempotency-key-missing<a href="#section-3.2.1-1.2.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.1-1.3">Title:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.1-1.4">
+              <p id="section-3.2.1-1.4.1">Idempotency-Key is missing<a href="#section-3.2.1-1.4.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.1-1.5">Recommended HTTP Status Code:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.1-1.6">
+              <p id="section-3.2.1-1.6.1">400<a href="#section-3.2.1-1.6.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.1-1.7">Reference:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.1-1.8">
+              <p id="section-3.2.1-1.8.1"><a href="#idempotency-key-missing" class="auto internal xref">Section 2.7.1</a><a href="#section-3.2.1-1.8.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="reused-idempotency-key">
+<section id="section-3.2.2">
+          <h4 id="name-reused-idempotency-key-2">
+<a href="#section-3.2.2" class="section-number selfRef">3.2.2. </a><a href="#name-reused-idempotency-key-2" class="section-name selfRef">Reused Idempotency Key</a>
+          </h4>
+<span class="break"></span><dl class="dlParallel" id="section-3.2.2-1">
+            <dt id="section-3.2.2-1.1">Type URI:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.2-1.2">
+              <p id="section-3.2.2-1.2.1">https://iana.org/assignments/http-problem-types#idempotency-key-reused<a href="#section-3.2.2-1.2.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.2-1.3">Title:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.2-1.4">
+              <p id="section-3.2.2-1.4.1">Idempotency-Key is already used<a href="#section-3.2.2-1.4.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.2-1.5">Recommended HTTP Status Code:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.2-1.6">
+              <p id="section-3.2.2-1.6.1">422<a href="#section-3.2.2-1.6.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.2-1.7">Reference:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.2-1.8">
+              <p id="section-3.2.2-1.8.1"><a href="#idempotency-key-reused" class="auto internal xref">Section 2.7.2</a><a href="#section-3.2.2-1.8.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+</section>
+</div>
+<div id="request-in-progress">
+<section id="section-3.2.3">
+          <h4 id="name-request-in-progress-2">
+<a href="#section-3.2.3" class="section-number selfRef">3.2.3. </a><a href="#name-request-in-progress-2" class="section-name selfRef">Request in Progress</a>
+          </h4>
+<span class="break"></span><dl class="dlParallel" id="section-3.2.3-1">
+            <dt id="section-3.2.3-1.1">Type URI:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.3-1.2">
+              <p id="section-3.2.3-1.2.1">https://iana.org/assignments/http-problem-types#idempotency-request-in-progress<a href="#section-3.2.3-1.2.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.3-1.3">Title:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.3-1.4">
+              <p id="section-3.2.3-1.4.1">A request is outstanding for this Idempotency-Key<a href="#section-3.2.3-1.4.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.3-1.5">Recommended HTTP Status Code:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.3-1.6">
+              <p id="section-3.2.3-1.6.1">409<a href="#section-3.2.3-1.6.1" class="pilcrow">¶</a></p>
+</dd>
+            <dd class="break"></dd>
+<dt id="section-3.2.3-1.7">Reference:</dt>
+            <dd style="margin-left: 1.5em" id="section-3.2.3-1.8">
+              <p id="section-3.2.3-1.8.1"><a href="#idempotency-request-in-progress" class="auto internal xref">Section 2.7.3</a><a href="#section-3.2.3-1.8.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+</dl>
+</section>
+</div>
 </section>
 </div>
 </section>
@@ -1755,6 +1906,10 @@ Idempotency-Key: "clkyoesmbgybucifusbbtdsbohtyuuwz"
         <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC8288">[RFC8288]</dt>
+        <dd>
+<span class="refAuthor">Nottingham, M.</span>, <span class="refTitle">"Web Linking"</span>, <span class="seriesInfo">RFC 8288</span>, <span class="seriesInfo">DOI 10.17487/RFC8288</span>, <time datetime="2017-10" class="refDate">October 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8288">https://www.rfc-editor.org/rfc/rfc8288</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC9110">[RFC9110]</dt>
         <dd>
 <span class="refAuthor">Fielding, R., Ed.</span>, <span class="refAuthor">Nottingham, M., Ed.</span>, and <span class="refAuthor">J. Reschke, Ed.</span>, <span class="refTitle">"HTTP Semantics"</span>, <span class="seriesInfo">STD 97</span>, <span class="seriesInfo">RFC 9110</span>, <span class="seriesInfo">DOI 10.17487/RFC9110</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9110">https://www.rfc-editor.org/rfc/rfc9110</a>&gt;</span>. </dd>
@@ -1791,25 +1946,19 @@ Idempotency-Key: "clkyoesmbgybucifusbbtdsbohtyuuwz"
 </div>
 <div id="changes">
 <section id="appendix-A">
-      <h2 id="name-changes-from-draft-07">
-<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-changes-from-draft-07" class="section-name selfRef">Changes from Draft-07</a>
+      <h2 id="name-changes-from-draft-08">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-changes-from-draft-08" class="section-name selfRef">Changes from Draft-08</a>
       </h2>
 <p id="appendix-A-1">This revision has made the following changes:<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-A-2.1">
-          <p id="appendix-A-2.1.1">Updated references to obsoleted RFCs: RFC 7231 to RFC 9110, RFC 7807 to RFC 9457, RFC 4122 to RFC 9562 and RFC 8941 to RFC 9651<a href="#appendix-A-2.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-2.1.1">Clarified how resources define idempotency key uniqueness<a href="#appendix-A-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-2.2">
-          <p id="appendix-A-2.2.1">Removed the unused ABNF and IMF-fixdate reference from Notational Conventions<a href="#appendix-A-2.2.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-2.2.1">Relaxed the requirement to document idempotency behavior from <span class="bcp14">MUST</span> to <span class="bcp14">SHOULD</span><a href="#appendix-A-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-2.3">
-          <p id="appendix-A-2.3.1">Adopted the proposed text for the Retry case (#48); still open for discussion<a href="#appendix-A-2.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-A-2.4">
-          <p id="appendix-A-2.4.1">Editorial fixes<a href="#appendix-A-2.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-A-2.5">
-          <p id="appendix-A-2.5.1">Added Dmitrii Tishkin as an author<a href="#appendix-A-2.5.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-2.3.1">Clarified optional request fingerprints and duplicate-request handling<a href="#appendix-A-2.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -1850,7 +1999,7 @@ Idempotency-Key: "clkyoesmbgybucifusbbtdsbohtyuuwz"
         <div dir="auto" class="left"><span class="fn nameRole">Dmitrii Tishkin</span></div>
 <div class="email">
 <span>Email:</span>
-<a href="mailto:hello@dmi03.com" class="email">hello@dmi03.com</a>
+<a href="mailto:me@dmi03.com" class="email">me@dmi03.com</a>
 </div>
 </address>
 </section>
