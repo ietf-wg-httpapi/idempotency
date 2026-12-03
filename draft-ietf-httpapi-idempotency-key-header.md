@@ -97,7 +97,7 @@ A resource MAY compute a fingerprint of the request payload and store it togethe
 When a request arrives with an idempotency key that has been seen before, a resource that uses fingerprints handles it as follows:
 
 * If the fingerprint matches, the request is a duplicate and is handled as described in {{idempotency-enforcement}}.
-* If the fingerprint does not match, the resource fails the request as described in {{error-handling}} and does not return the result of the original request.
+* If the fingerprint does not match, the resource fails the request as described in {{idempotency-key-reused}} and does not return the result of the original request.
 
 A resource that does not use fingerprints cannot detect a key reused with a different payload, and handles such a request as a duplicate.
 
@@ -151,81 +151,81 @@ For each request, a server SHOULD:
 
   Concurrent Request
 
-  The request was retried before the original request completed. The resource SHOULD respond with a resource conflict error. See Error Scenarios for details.
+  The request was retried before the original request completed. The resource SHOULD respond with a resource conflict error. See {{idempotency-request-in-progress}} for details.
 
 
 ## Error Handling {#error-handling}
 
-If the `Idempotency-Key` request header is missing for a documented idempotent operation requiring this header, the resource SHOULD reply with an HTTP `400` status code with body containing a link pointing to relevant documentation. The following example shows an error response describing the problem using {{!RFC9457}}.
+This section defines three problem types in accordance with {{!RFC9457}} to distinguish idempotency-related errors from other errors using the same HTTP status codes.
+
+The resource MAY provide a link to relevant documentation using the `Link` header field {{!RFC8288}} with the `describedby` link relation as shown below.
+
+~~~ http-message
+    Link: <https://developer.example.com/idempotency>; rel="describedby"; type="text/html"
+~~~
+
+The `type` member of the problem details object MUST contain the corresponding problem type URI defined below. The `title` and `detail` members are defined in {{!RFC9457}}.
+
+Upon receiving an HTTP `400`, `422`, or `409` status code, the client SHOULD examine the `type` member of the problem details object, if present, to determine whether the error is related to idempotency.
+
+For other errors, the client SHOULD follow the resource's documentation.
+
+### Missing Idempotency Key {#idempotency-key-missing}
+
+If the `Idempotency-Key` request header field is missing for an operation requiring this header field, the resource SHOULD respond with an HTTP `400` (Bad Request) status code and a problem details object of type `https://iana.org/assignments/http-problem-types#idempotency-key-missing`.
 
 ~~~ http-message
     HTTP/1.1 400 Bad Request
     Content-Type: application/problem+json
     Content-Language: en
+    Link: <https://developer.example.com/idempotency>; rel="describedby"; type="text/html"
+
     {
-      "type": "https://developer.example.com/idempotency",
+      "type": "https://iana.org/assignments/http-problem-types#idempotency-key-missing",
       "title": "Idempotency-Key is missing",
-      "detail": "This operation is idempotent and it requires correct
-       usage of Idempotency Key."
+      "detail": "This operation requires an Idempotency-Key request header field."
     }
 ~~~
 
-Alternately, using the HTTP header `Link`, the client can be informed about the error as shown below.
+The client MUST include an `Idempotency-Key` request header field before retrying the request.
 
-~~~ http-message
-    HTTP/1.1 400 Bad Request
-    Link: <https://developer.example.com/idempotency>;
-      rel="describedby"; type="text/html"
-~~~
+### Reused Idempotency Key {#idempotency-key-reused}
 
-If there is an attempt to reuse an idempotency key with a different request payload, the resource SHOULD reply with an HTTP `422` status code with body containing a link pointing to relevant documentation. The status code `422` is defined in Section 15.5.21 of {{!RFC9110}}.
+If there is an attempt to reuse an idempotency key with a different request payload, the resource SHOULD respond with an HTTP `422` (Unprocessable Content) status code and a problem details object of type `https://iana.org/assignments/http-problem-types#idempotency-key-reused`.
 
 ~~~ http-message
     HTTP/1.1 422 Unprocessable Content
     Content-Type: application/problem+json
     Content-Language: en
+    Link: <https://developer.example.com/idempotency>; rel="describedby"; type="text/html"
+
     {
-      "type": "https://developer.example.com/idempotency",
+      "type": "https://iana.org/assignments/http-problem-types#idempotency-key-reused",
       "title": "Idempotency-Key is already used",
-      "detail": "This operation is idempotent and it requires
-      correct usage of Idempotency Key. Idempotency Key must not be
-      reused across different payloads of this operation."
+      "detail": "An idempotency key must not be reused with a different request payload."
     }
 ~~~
 
-The server can also inform the client by using the HTTP header `Link` as shown below.
+The client MUST correct the request before retrying it.
 
-~~~ http-message
-    HTTP/1.1 422 Unprocessable Content
-    Link: <https://developer.example.com/idempotency>;
-    rel="describedby"; type="text/html"
-~~~
+### Request in Progress {#idempotency-request-in-progress}
 
-If the request is retried, while the original request is still being processed, the resource SHOULD reply with an HTTP `409` status code with body containing problem description.
+If a request is retried while the original request is still being processed, the resource SHOULD respond with an HTTP `409` (Conflict) status code and a problem details object of type `https://iana.org/assignments/http-problem-types#idempotency-request-in-progress`.
 
 ~~~ http-message
     HTTP/1.1 409 Conflict
     Content-Type: application/problem+json
     Content-Language: en
+    Link: <https://developer.example.com/idempotency>; rel="describedby"; type="text/html"
+
     {
-      "type": "https://developer.example.com/idempotency",
+      "type": "https://iana.org/assignments/http-problem-types#idempotency-request-in-progress",
       "title": "A request is outstanding for this Idempotency-Key",
-      "detail": "A request with the same Idempotency-Key for the
-      same operation is being processed or is outstanding."
+      "detail": "A request with the same Idempotency-Key for the same operation is still being processed."
     }
 ~~~
 
-Or, alternately using the HTTP header `Link` pointing to the relevant documentation
-
-~~~ http-message
-    HTTP/1.1 409 Conflict
-    Link: <https://developer.example.com/idempotency>;
-    rel="describedby"; type="text/html"
-~~~
-
-Error scenarios above describe the status of failed idempotent requests after the resource processes them. Clients MUST correct the requests (with the exception of 409 where no correction is required) before performing a retry operation, or the resource MUST fail the request and return one of the above errors.
-
-For other 4xx/5xx errors, such as 401, 403, 500, 502, 503, 504, 429, or any other HTTP error code that is not listed here, the client SHOULD act appropriately by following the resource's documentation.
+The client MAY retry the request later without modification using the same idempotency key.
 
 
 # IANA Considerations
@@ -242,6 +242,52 @@ Status:
 
 Specification document:
 : This specification, Section 2
+
+## HTTP Problem Types
+
+IANA is requested to register the following three problem types in the "HTTP Problem Types" registry established by {{!RFC9457}}.
+
+### Missing Idempotency Key
+
+Type URI:
+: https://iana.org/assignments/http-problem-types#idempotency-key-missing
+
+Title:
+: Idempotency-Key is missing
+
+Recommended HTTP Status Code:
+: 400
+
+Reference:
+: {{idempotency-key-missing}}
+
+### Reused Idempotency Key
+
+Type URI:
+: https://iana.org/assignments/http-problem-types#idempotency-key-reused
+
+Title:
+: Idempotency-Key is already used
+
+Recommended HTTP Status Code:
+: 422
+
+Reference:
+: {{idempotency-key-reused}}
+
+### Request in Progress
+
+Type URI:
+: https://iana.org/assignments/http-problem-types#idempotency-request-in-progress
+
+Title:
+: A request is outstanding for this Idempotency-Key
+
+Recommended HTTP Status Code:
+: 409
+
+Reference:
+: {{idempotency-request-in-progress}}
 
 
 # Implementation Status
