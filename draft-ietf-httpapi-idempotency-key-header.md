@@ -130,6 +130,8 @@ For each request, a client SHOULD:
 
 Resources SHOULD document their idempotency-related behavior, including any expiration policy. A resource is responsible for managing the lifecycle of the idempotency key.
 
+A resource whose handling of error responses differs from the recommendations in {{errors-and-retries}}, for example because it stores error responses that do not change the state of the server, SHOULD document that behavior.
+
 For each request, a server SHOULD:
 
 * Identify idempotency key from the HTTP `Idempotency-Key` request header field.
@@ -152,6 +154,20 @@ For each request, a server SHOULD:
   Concurrent Request
 
   The request was retried before the original request completed. The resource SHOULD respond with a resource conflict error. See Error Scenarios for details.
+
+
+## Errors and Retries {#errors-and-retries}
+
+Errors of the idempotency mechanism itself, such as a missing `Idempotency-Key` header field, an idempotency key reused with a different request payload, or a concurrent request, are described in {{error-handling}}. They are distinct from errors returned by the operation that the resource performs, which this section describes. Such errors fall into two categories:
+
+* Errors that do not change the state of the server. For example, the request payload fails validation and the request is rejected before the operation is performed.
+* Errors that change the state of the server. For example, the operation is partially performed before it fails.
+
+When an error does not change the state of the server, the resource SHOULD NOT store the result of the request together with the idempotency key. A retry with the same idempotency key is then handled as a first time request (see {{idempotency-enforcement}}).
+
+When an error changes the state of the server, the resource SHOULD store the result of the request together with the idempotency key, and handle a retry with the same idempotency key as a repeated request (see {{idempotency-enforcement}}).
+
+If the resource cannot determine whether an error changed the state of the server, for example when a request to an upstream service times out, it SHOULD handle the error as one that changes the state of the server.
 
 
 ## Error Handling {#error-handling}
