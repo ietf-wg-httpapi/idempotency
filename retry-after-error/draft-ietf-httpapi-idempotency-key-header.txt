@@ -5,9 +5,9 @@
 Network Working Group                                            J. Jena
 Internet-Draft                                                          
 Intended status: Standards Track                                S. Dalal
-Expires: 12 June 2027                                                   
+Expires: 17 June 2027                                                   
                                                               D. Tishkin
-                                                         9 December 2026
+                                                        14 December 2026
 
 
                  The Idempotency-Key HTTP Header Field
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 12 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -237,8 +237,8 @@ Table of Contents
 
    A resource whose handling of error responses differs from the
    recommendations in Section 2.7, for example because it stores error
-   responses that do not change the state of the server, SHOULD document
-   that behavior.
+   responses to requests that have had none of their intended effect,
+   SHOULD document that behavior.
 
    For each request, a server SHOULD:
 
@@ -277,30 +277,36 @@ Table of Contents
    Idempotency-Key header field, an idempotency key reused with a
    different request payload, or a concurrent request, are described in
    Section 2.8.  They are distinct from errors returned by the operation
-   that the resource performs, which this section describes.  Such
-   errors fall into two categories:
+   that the resource performs, which this section describes.
 
-   *  Errors that do not change the state of the server.  For example,
-      the request payload fails validation and the request is rejected
-      before the operation is performed.
+   What distinguishes these errors is whether the request has had any of
+   its intended effect on the server (see Section 9.2.2 of [RFC9110]).
+   Side effects that are not part of what the user requested, such as
+   logging the request, are not part of the intended effect.
+   Accordingly, errors fall into two categories:
 
-   *  Errors that change the state of the server.  For example, the
-      operation is partially performed before it fails.
+   *  Errors that occur before the request has had any of its intended
+      effect.  For example, the request payload fails validation and the
+      request is rejected before the operation is performed.
 
-   When an error does not change the state of the server, the resource
+   *  Errors that occur after the request has had some or all of its
+      intended effect.  For example, the operation is partially
+      performed before it fails.
+
+   When the request has had none of its intended effect, the resource
    SHOULD NOT store the result of the request together with the
    idempotency key.  A retry with the same idempotency key is then
    handled as a first time request (see Section 2.6).
 
-   When an error changes the state of the server, the resource SHOULD
-   store the result of the request together with the idempotency key,
-   and handle a retry with the same idempotency key as a repeated
-   request (see Section 2.6).
+   When the request has had some or all of its intended effect, the
+   resource SHOULD store the result of the request together with the
+   idempotency key, and handle a retry with the same idempotency key as
+   a repeated request (see Section 2.6).
 
-   If the resource cannot determine whether an error changed the state
-   of the server, for example when a request to an upstream service
-   times out, it SHOULD handle the error as one that changes the state
-   of the server.
+   If the resource cannot determine whether the request has had any of
+   its intended effect, for example when a request to an upstream
+   service times out, it SHOULD handle the error as if the request had
+   some of its intended effect.
 
 2.8.  Error Handling
 
