@@ -130,6 +130,8 @@ For each request, a client SHOULD:
 
 Resources SHOULD document their idempotency-related behavior, including any expiration policy. A resource is responsible for managing the lifecycle of the idempotency key.
 
+A resource whose handling of error responses differs from the recommendations in {{errors-and-retries}}, for example because it stores error responses to requests that have had none of their intended effect, SHOULD document that behavior.
+
 For each request, a server SHOULD:
 
 * Identify idempotency key from the HTTP `Idempotency-Key` request header field.
@@ -152,6 +154,22 @@ For each request, a server SHOULD:
   Concurrent Request
 
   The request was retried before the original request completed. The resource SHOULD respond with a resource conflict error. See Error Scenarios for details.
+
+
+## Errors and Retries {#errors-and-retries}
+
+Errors of the idempotency mechanism itself, such as a missing `Idempotency-Key` header field, an idempotency key reused with a different request payload, or a concurrent request, are described in {{error-handling}}. They are distinct from errors returned by the operation that the resource performs, which this section describes.
+
+What distinguishes these errors is whether the request has had any of its intended effect on the server (see Section 9.2.2 of {{RFC9110}}). Side effects that are not part of what the user requested, such as logging the request, are not part of the intended effect. Accordingly, errors fall into two categories:
+
+* Errors that occur before the request has had any of its intended effect. For example, the request payload fails validation and the request is rejected before the operation is performed.
+* Errors that occur after the request has had some or all of its intended effect. For example, the operation is partially performed before it fails.
+
+When the request has had none of its intended effect, the resource SHOULD NOT store the result of the request together with the idempotency key. A retry with the same idempotency key is then handled as a first time request (see {{idempotency-enforcement}}).
+
+When the request has had some or all of its intended effect, the resource SHOULD store the result of the request together with the idempotency key, and handle a retry with the same idempotency key as a repeated request (see {{idempotency-enforcement}}).
+
+If the resource cannot determine whether the request has had any of its intended effect, for example when a request to an upstream service times out, it SHOULD handle the error as if the request had some of its intended effect.
 
 
 ## Error Handling {#error-handling}
